@@ -1,0 +1,1268 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>#Дом</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Inter:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      *,
+      *::before,
+      *::after {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      :root {
+        --cream: #fafaf7;
+        --cream-mid: #f5f2ee;
+        --cream-dark: #edeae4;
+        --accent: #b0956e;
+        --text: #1a1a18;
+        --muted: #5a5a55;
+        --hint: #9a8c7e;
+        --border: rgba(0, 0, 0, 0.09);
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family: "Inter", sans-serif;
+        font-weight: 300;
+        background: var(--cream);
+        color: var(--text);
+        overflow-x: hidden;
+      }
+
+      /* ── NAV ── */
+      nav {
+        position: sticky;
+        top: 0;
+        z-index: 200;
+        background: rgba(250, 250, 247, 0.94);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border-bottom: 0.5px solid var(--border);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 2.5rem;
+        height: 56px;
+      }
+
+      .nav-logo {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 22px;
+        font-weight: 400;
+        letter-spacing: 0.18em;
+        color: var(--text);
+        text-decoration: none;
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 2rem;
+        list-style: none;
+      }
+
+      .nav-links a {
+        font-size: 13px;
+        font-weight: 300;
+        color: var(--muted);
+        text-decoration: none;
+        letter-spacing: 0.05em;
+        transition: color 0.2s;
+      }
+
+      .nav-links a:hover {
+        color: var(--text);
+      }
+
+      .nav-phone {
+        font-size: 13px;
+        font-weight: 300;
+        color: var(--muted);
+        letter-spacing: 0.04em;
+        text-decoration: none;
+        transition: color 0.2s;
+      }
+
+      .nav-phone:hover {
+        color: var(--text);
+      }
+
+      .nav-burger {
+        display: none;
+        flex-direction: column;
+        gap: 5px;
+        cursor: pointer;
+        padding: 4px;
+        background: none;
+        border: none;
+      }
+
+      .nav-burger span {
+        display: block;
+        width: 22px;
+        height: 1px;
+        background: var(--text);
+        transition: all 0.25s;
+      }
+
+      /* ── HERO ── */
+      .hero {
+        min-height: 90vh;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        border-bottom: 0.5px solid var(--border);
+      }
+
+      .hero-left {
+        display: flex;
+        align-items: center;
+        padding: 7rem 3rem 5rem 2.5rem;
+        border-right: 0.5px solid var(--border);
+      }
+
+      .hero-content {
+        max-width: 520px;
+      }
+
+      .hero-eyebrow {
+        font-size: 11px;
+        font-weight: 400;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: var(--hint);
+        margin-bottom: 1.5rem;
+      }
+
+      .hero-title {
+        font-family: "Cormorant Garamond", serif;
+        font-size: clamp(56px, 8vw, 110px);
+        font-weight: 300;
+        line-height: 0.9;
+        letter-spacing: -0.01em;
+        color: var(--text);
+        margin-bottom: 2rem;
+      }
+
+      .hero-title em {
+        font-style: italic;
+        color: var(--accent);
+      }
+
+      .hero-sub {
+        font-size: 15px;
+        font-weight: 300;
+        color: var(--muted);
+        line-height: 1.75;
+        max-width: 360px;
+        margin-bottom: 2.5rem;
+      }
+
+      .hero-cta {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 13px;
+        font-weight: 400;
+        letter-spacing: 0.07em;
+        color: var(--text);
+        text-decoration: none;
+        border-bottom: 1px solid var(--text);
+        padding-bottom: 2px;
+        transition: gap 0.2s;
+      }
+
+      .hero-cta:hover {
+        gap: 16px;
+      }
+
+      /* HERO RIGHT — фото интерьера */
+      .hero-right {
+        position: relative;
+        overflow: hidden;
+        min-height: 500px;
+      }
+
+      .hero-photo {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+
+      .hero-photo-placeholder {
+        position: absolute;
+        inset: 0;
+        background: var(--cream-dark);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 14px;
+      }
+
+      .photo-ph-icon {
+        width: 44px;
+        height: 44px;
+        stroke: var(--accent);
+        opacity: 0.45;
+      }
+
+      .photo-ph-label {
+        font-size: 10px;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: var(--hint);
+      }
+
+      .photo-ph-sub {
+        font-size: 11px;
+        font-weight: 300;
+        color: var(--hint);
+        opacity: 0.7;
+        letter-spacing: 0.04em;
+      }
+
+      .hero-rating {
+        position: absolute;
+        bottom: 2rem;
+        right: 2rem;
+        text-align: right;
+      }
+
+      .hero-rating-num {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 52px;
+        font-weight: 300;
+        line-height: 1;
+        color: var(--cream);
+        text-shadow: 0 1px 8px rgba(0, 0, 0, 0.18);
+      }
+
+      .hero-rating-label {
+        font-size: 10px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: rgba(255, 255, 255, 0.7);
+        margin-top: 4px;
+      }
+
+      /* Если нет фото — рейтинг в тёмном */
+      .hero-photo-placeholder ~ .hero-rating .hero-rating-num {
+        color: var(--accent);
+        text-shadow: none;
+      }
+      .hero-photo-placeholder ~ .hero-rating .hero-rating-label {
+        color: var(--hint);
+      }
+
+      /* ── TICKER ── */
+      .ticker {
+        border-bottom: 0.5px solid var(--border);
+        padding: 0.9rem 2.5rem;
+        background: var(--cream-mid);
+        display: flex;
+        align-items: center;
+        gap: 1.5rem;
+        overflow: hidden;
+      }
+
+      .ticker-label {
+        font-size: 10px;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--hint);
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+
+      .ticker-text {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 17px;
+        font-style: italic;
+        color: #3a3a35;
+        opacity: 0;
+        transition: opacity 0.6s ease;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .ticker-text.visible {
+        opacity: 1;
+      }
+
+      /* ── SECTION COMMON ── */
+      .section {
+        padding: 5rem 2.5rem;
+      }
+
+      .section-label {
+        font-size: 10px;
+        font-weight: 400;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: var(--hint);
+        margin-bottom: 2.5rem;
+      }
+
+      /* ── MENU ── */
+      .menu-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        border: 0.5px solid rgba(0, 0, 0, 0.1);
+      }
+
+      .menu-item {
+        padding: 1.25rem 1.5rem;
+        border-right: 0.5px solid rgba(0, 0, 0, 0.1);
+        border-bottom: 0.5px solid rgba(0, 0, 0, 0.1);
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 8px;
+        transition: background 0.15s;
+      }
+
+      .menu-item:hover {
+        background: var(--cream-mid);
+      }
+      .menu-item:hover .mi-arrow {
+        opacity: 1;
+        transform: translateX(0);
+      }
+
+      .mi-left {
+        flex: 1;
+        min-width: 0;
+      }
+
+      .mi-name {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 19px;
+        font-weight: 400;
+        color: var(--text);
+        margin-bottom: 3px;
+      }
+
+      .mi-price {
+        font-size: 12px;
+        font-weight: 300;
+        color: var(--hint);
+      }
+
+      .mi-arrow {
+        font-size: 14px;
+        color: var(--accent);
+        opacity: 0;
+        transform: translateX(-5px);
+        transition:
+          opacity 0.15s,
+          transform 0.15s;
+        flex-shrink: 0;
+      }
+
+      /* ── INTERIOR STRIP — широкая полоса с 3 фото ── */
+      .interior-strip {
+        display: grid;
+        grid-template-columns: 2fr 1fr 1fr;
+        height: 700px;
+        border-top: 0.5px solid var(--border);
+        border-bottom: 0.5px solid var(--border);
+      }
+
+      .int-cell {
+        position: relative;
+        overflow: hidden;
+        border-right: 0.5px solid var(--border);
+      }
+
+      .int-cell:last-child {
+        border-right: none;
+      }
+
+      .int-cell img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+        transition: transform 0.4s ease;
+      }
+
+      .int-cell:hover img {
+        transform: scale(1.03);
+      }
+
+      .int-placeholder {
+        position: absolute;
+        inset: 0;
+        background: var(--cream-dark);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+      }
+
+      .int-placeholder svg {
+        width: 32px;
+        height: 32px;
+        stroke: var(--accent);
+        opacity: 0.4;
+      }
+
+      .int-placeholder-label {
+        font-size: 10px;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--hint);
+      }
+
+      .int-placeholder-hint {
+        font-size: 11px;
+        font-weight: 300;
+        color: var(--hint);
+        opacity: 0.65;
+      }
+
+      /* ── MODAL ── */
+      .modal-overlay {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(26, 26, 24, 0.52);
+        z-index: 500;
+        align-items: center;
+        justify-content: center;
+        padding: 1rem;
+      }
+
+      .modal-overlay.active {
+        display: flex;
+      }
+
+      .modal {
+        background: var(--cream);
+        border: 0.5px solid rgba(0, 0, 0, 0.12);
+        border-radius: 2px;
+        width: 550px;
+        max-width: 100%;
+        overflow: hidden;
+        animation: modalIn 0.2s ease;
+      }
+
+      @keyframes modalIn {
+        from {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .modal-img-wrap {
+        width: 100%;
+        height: 290px;
+        overflow: hidden;
+      }
+
+      .modal-img-wrap img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+
+      .modal-placeholder {
+        width: 100%;
+        height: 290px;
+        background: var(--cream-dark);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+      }
+
+      .modal-placeholder svg {
+        width: 36px;
+        height: 36px;
+        stroke: var(--accent);
+        opacity: 0.5;
+      }
+
+      .modal-placeholder-text {
+        font-size: 11px;
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+        color: var(--hint);
+      }
+
+      .modal-body {
+        padding: 1.5rem 1.75rem 1.75rem;
+      }
+
+      .modal-name {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 34px;
+        font-weight: 300;
+        line-height: 1.1;
+        color: var(--text);
+        margin-bottom: 0.4rem;
+      }
+
+      .modal-price {
+        font-size: 14px;
+        font-weight: 300;
+        color: var(--accent);
+        letter-spacing: 0.05em;
+        margin-bottom: 1.25rem;
+      }
+
+      .modal-hint {
+        font-size: 12px;
+        font-weight: 300;
+        color: var(--hint);
+        line-height: 1.65;
+        padding: 0.7rem 1rem;
+        background: var(--cream-mid);
+        border-left: 2px solid var(--accent);
+        margin-bottom: 1.25rem;
+      }
+
+      .modal-close {
+        width: 100%;
+        padding: 0.75rem;
+        background: transparent;
+        border: 0.5px solid rgba(0, 0, 0, 0.15);
+        border-radius: 2px;
+        font-family: "Inter", sans-serif;
+        font-size: 13px;
+        font-weight: 300;
+        letter-spacing: 0.06em;
+        color: var(--muted);
+        cursor: pointer;
+        transition: background 0.15s;
+      }
+
+      .modal-close:hover {
+        background: var(--cream-dark);
+      }
+
+      /* ── ABOUT ── */
+      .about-wrap {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .about-left {
+        padding: 5rem 3rem 5rem 2.5rem;
+        border-right: 0.5px solid var(--border);
+      }
+
+      .about-right {
+        padding: 5rem 2.5rem 5rem 3rem;
+      }
+
+      /* Галерея 2 фото под текстом «О нас» */
+      .about-gallery {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0;
+        border-top: 0.5px solid var(--border);
+        border-bottom: 0.5px solid var(--border);
+      }
+
+      .ag-cell {
+        position: relative;
+        height: 260px;
+        overflow: hidden;
+        border-right: 0.5px solid var(--border);
+      }
+
+      .ag-cell:last-child {
+        border-right: none;
+      }
+
+      .ag-cell img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+        transition: transform 0.4s ease;
+      }
+
+      .ag-cell:hover img {
+        transform: scale(1.03);
+      }
+
+      .ag-placeholder {
+        position: absolute;
+        inset: 0;
+        background: var(--cream-dark);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+      }
+
+      .ag-placeholder svg {
+        width: 28px;
+        height: 28px;
+        stroke: var(--accent);
+        opacity: 0.4;
+      }
+
+      .ag-placeholder-label {
+        font-size: 10px;
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+        color: var(--hint);
+      }
+
+      .ag-placeholder-hint {
+        font-size: 11px;
+        font-weight: 300;
+        color: var(--hint);
+        opacity: 0.65;
+      }
+
+      .big-text {
+        font-family: "Cormorant Garamond", serif;
+        font-size: clamp(26px, 3.5vw, 40px);
+        font-weight: 300;
+        line-height: 1.35;
+        color: var(--text);
+        margin-bottom: 1.75rem;
+      }
+
+      .body-text {
+        font-size: 14px;
+        font-weight: 300;
+        color: var(--muted);
+        line-height: 1.85;
+      }
+
+      /* ── INFO ROWS ── */
+      .info-rows {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .info-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        padding: 1rem 0;
+        border-bottom: 0.5px solid var(--border);
+      }
+
+      .info-row:first-child {
+        border-top: 0.5px solid var(--border);
+      }
+
+      .info-key {
+        font-size: 11px;
+        font-weight: 300;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--hint);
+      }
+
+      .info-val {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 18px;
+        font-weight: 400;
+        color: var(--text);
+        text-align: right;
+      }
+
+      /* ── FEATURES ── */
+      .features-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        margin-top: 1.5rem;
+      }
+
+      .feature-pill {
+        font-size: 12px;
+        font-weight: 300;
+        color: #7a7068;
+        background: var(--cream-dark);
+        border-radius: 100px;
+        padding: 5px 14px;
+      }
+
+      /* ── REVIEWS ── */
+      .reviews-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 1px;
+        background: var(--border);
+        border: 0.5px solid rgba(0, 0, 0, 0.1);
+      }
+
+      .review-card {
+        background: var(--cream);
+        padding: 1.5rem 1.75rem;
+      }
+
+      .review-quote {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 17px;
+        font-style: italic;
+        font-weight: 300;
+        color: var(--text);
+        line-height: 1.55;
+        margin-bottom: 1rem;
+      }
+
+      .review-author {
+        font-size: 11px;
+        font-weight: 400;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--hint);
+      }
+
+      .review-stars {
+        color: var(--accent);
+        font-size: 11px;
+        letter-spacing: 2px;
+        margin-bottom: 0.75rem;
+      }
+
+      /* ── DIVIDER ── */
+      hr {
+        border: none;
+        border-top: 0.5px solid var(--border);
+      }
+
+      /* ── FOOTER ── */
+      footer {
+        padding: 2.5rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-top: 0.5px solid var(--border);
+        background: var(--cream-mid);
+      }
+
+      .footer-logo {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 32px;
+        font-weight: 300;
+        letter-spacing: 0.18em;
+        color: var(--accent);
+      }
+
+      .footer-info {
+        text-align: right;
+        font-size: 13px;
+        font-weight: 300;
+        color: var(--hint);
+        line-height: 1.9;
+      }
+
+      /* ── RESPONSIVE ── */
+      @media (max-width: 768px) {
+        nav {
+          padding: 0 1.25rem;
+        }
+
+        .nav-links,
+        .nav-phone {
+          display: none;
+        }
+        .nav-links.open {
+          display: flex;
+          flex-direction: column;
+          gap: 0;
+          position: absolute;
+          top: 56px;
+          left: 0;
+          right: 0;
+          background: var(--cream);
+          border-bottom: 0.5px solid var(--border);
+          padding: 0.5rem 0;
+          z-index: 300;
+        }
+        .nav-links.open li a {
+          display: block;
+          padding: 0.85rem 1.5rem;
+          border-bottom: 0.5px solid var(--border);
+        }
+
+        .nav-burger {
+          display: flex;
+        }
+
+        .hero {
+          grid-template-columns: 1fr;
+          min-height: auto;
+        }
+
+        .hero-left {
+          padding: 4rem 1.25rem 3rem;
+          border-right: none;
+          border-bottom: 0.5px solid var(--border);
+        }
+
+        .hero-right {
+          min-height: 260px;
+        }
+
+        .interior-strip {
+          grid-template-columns: 1fr;
+          height: auto;
+        }
+
+        .int-cell {
+          height: 240px;
+          border-right: none;
+          border-bottom: 0.5px solid var(--border);
+        }
+
+        .about-wrap {
+          grid-template-columns: 1fr;
+        }
+
+        .about-left {
+          padding: 3rem 1.25rem 2.5rem;
+          border-right: none;
+          border-bottom: 0.5px solid var(--border);
+        }
+
+        .about-right {
+          padding: 3rem 1.25rem;
+        }
+
+        .about-gallery {
+          grid-template-columns: 1fr;
+        }
+        .ag-cell {
+          border-right: none;
+          border-bottom: 0.5px solid var(--border);
+        }
+
+        .section {
+          padding: 3rem 1.25rem;
+        }
+        .ticker {
+          padding: 0.9rem 1.25rem;
+        }
+
+        footer {
+          flex-direction: column;
+          gap: 1rem;
+          text-align: center;
+          padding: 2rem 1.25rem;
+        }
+
+        .footer-info {
+          text-align: center;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- NAV -->
+    <nav>
+      <a href="#" class="nav-logo">#дом</a>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#menu">Меню</a></li>
+        <li><a href="#about">О нас</a></li>
+        <li><a href="#reviews">Отзывы</a></li>
+        <li><a href="#info">Контакты</a></li>
+      </ul>
+      <a href="tel:+79998684307" class="nav-phone">+7 (999) 868-43-07</a>
+      <button class="nav-burger" id="burger" aria-label="Меню">
+        <span></span><span></span><span></span>
+      </button>
+    </nav>
+
+    <!-- ═══════════════════════════════════════
+     HERO: текст слева + фото интерьера справа
+     Замените src у <img> на путь к вашему фото
+     Пример: src="images/interior-main.jpg"
+     ─────────────────────────────────────── -->
+    <section class="hero">
+      <div class="hero-left">
+        <div class="hero-content">
+          <p class="hero-eyebrow">кафе · Зиларт · Москва</p>
+          <h1 class="hero-title">#ДОМ —<br /><em>это вкусно</em></h1>
+          <p class="hero-sub">
+            Домашняя кухня, хороший кофе и уютная атмосфера. Место, где дети
+            едят котлетки с пюре, а взрослые наслаждаются рафом.
+          </p>
+          <a href="#menu" class="hero-cta">Смотреть меню →</a>
+        </div>
+      </div>
+
+      <div class="hero-right">
+        <img
+          class="hero-photo"
+          src="images/interior-hero.jpg"
+          alt="Интерьер кафе Дом"
+        />
+
+        <div class="hero-rating">
+          <div class="hero-rating-num">4,9</div>
+          <div class="hero-rating-label">рейтинг Яндекс</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TICKER -->
+    <div class="ticker">
+      <span class="ticker-label">Говорят гости</span>
+      <span class="ticker-text visible" id="ticker"
+        >«Нереально вкусный декаф и лимонады»</span
+      >
+    </div>
+
+    <!-- MENU -->
+    <section class="section" id="menu">
+      <p class="section-label">Наше меню · нажмите на блюдо</p>
+      <div class="menu-grid" id="menu-grid"></div>
+    </section>
+
+    <!-- ═══════════════════════════════════════
+     ПОЛОСА ИНТЕРЬЕРА: 3 фото между меню и «О нас»
+     Большое фото слева — общий вид зала
+     Два маленьких справа — детали, столики, кофе
+     ─────────────────────────────────────── -->
+    <div class="interior-strip">
+      <div class="int-cell">
+        <!-- ФОТО 2: общий вид зала -->
+        <img src="images/interior-detail.jpg" alt="Зал кафе Дом" />
+      </div>
+
+      <div class="int-cell">
+        <!-- ФОТО 3: детали интерьера / столик -->
+        <img src="images/interior-hall.jpg" alt="Детали интерьера" />
+      </div>
+
+      <div class="int-cell">
+        <!-- ФОТО 4: веранда / стойка / кофе -->
+        <img src="images/interior-bar.jpg" alt="Стойка кафе" />
+      </div>
+    </div>
+
+    <!-- ABOUT -->
+    <div class="about-wrap" id="about">
+      <div class="about-left">
+        <p class="section-label">О нас</p>
+        <p class="big-text">
+          Место, где<br />можно выдохнуть<br />и просто поесть.
+        </p>
+        <p class="body-text">
+          «Дом» — это кафе с домашней кухней в районе Зиларт. Мы готовим то, что
+          любили есть у бабушки: пельмени, блинчики, котлеты, вареники. И варим
+          кофе, который хочется попробовать снова.
+        </p>
+      </div>
+      <div class="about-right" id="info">
+        <p class="section-label">Контакты</p>
+        <div class="info-rows">
+          <div class="info-row">
+            <span class="info-key">Адрес</span>
+            <span class="info-val">ул. Родченко, 2</span>
+          </div>
+          <div class="info-row">
+            <span class="info-key">Телефон</span>
+            <span class="info-val">+7 (999) 868-43-07</span>
+          </div>
+          <div class="info-row">
+            <span class="info-key">Режим работы</span>
+            <span class="info-val">ежедневно 8:00–22:00</span>
+          </div>
+          <div class="info-row">
+            <span class="info-key">Средний счёт</span>
+            <span class="info-val">1 000–2 000 ₽</span>
+          </div>
+          <div class="info-row">
+            <span class="info-key">Завтрак</span>
+            <span class="info-val">с 8:00</span>
+          </div>
+        </div>
+        <div class="features-row">
+          <span class="feature-pill">Можно с собакой</span>
+          <span class="feature-pill">Wi-Fi</span>
+          <span class="feature-pill">Детское меню</span>
+          <span class="feature-pill">Летняя веранда</span>
+          <span class="feature-pill">Еда навынос</span>
+          <span class="feature-pill">Кофе с собой</span>
+          <span class="feature-pill">Настольные игры</span>
+          <span class="feature-pill">Оплата картой</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════
+     ГАЛЕРЕЯ под «О нас»: 2 фото — атмосфера
+     ─────────────────────────────────────── -->
+
+    <hr />
+
+    <!-- REVIEWS -->
+    <section class="section" id="reviews">
+      <p class="section-label">Отзывы гостей · Яндекс Карты</p>
+      <div class="reviews-grid">
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-quote">
+            «Нереально вкусный декаф и лимонады. Дети любят тут пельмени,
+            блинчики, котлеты, пирожки.»
+          </p>
+          <span class="review-author">Олеся К.</span>
+        </div>
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-quote">
+            «Уютная, действительно тёплая, домашняя атмосфера. Здесь лучший
+            кофе, который доводилось пробовать.»
+          </p>
+          <span class="review-author">Palaznick.m</span>
+        </div>
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-quote">
+            «Как дома у бабушки. Сырники, блины, каша — всё, что пробовали,
+            очень вкусно.»
+          </p>
+          <span class="review-author">Ирина З.</span>
+        </div>
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-quote">
+            «Невероятно уютная атмосфера, отзывчивый персонал и мой любимый раф
+            скрасили весь день.»
+          </p>
+          <span class="review-author">Oleg1nside</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="footer-logo">дом</div>
+      <div class="footer-info">
+        ул. Родченко, 2, Москва · Зиларт<br />
+        Открыто до 22:00 · +7 (999) 868-43-07
+      </div>
+    </footer>
+
+    <!-- MODAL (блюда) -->
+    <div class="modal-overlay" id="overlay">
+      <div class="modal" id="modal" role="dialog" aria-modal="true">
+        <div class="modal-img-wrap" id="modal-img-wrap">
+          <div class="modal-placeholder">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke-width="1.2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <rect x="3" y="3" width="18" height="18" rx="2" />
+              <circle cx="8.5" cy="8.5" r="1.5" />
+              <polyline points="21 15 16 10 5 21" />
+            </svg>
+            <span class="modal-placeholder-text">Ваше фото</span>
+          </div>
+        </div>
+        <div class="modal-body">
+          <div class="modal-name" id="modal-name"></div>
+          <div class="modal-price" id="modal-price"></div>
+
+          <button class="modal-close" id="modal-close">Закрыть</button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      /* ═══════════════════════════════════════════════════
+     КАК ДОБАВИТЬ ФОТО ИНТЕРЬЕРА:
+     В каждом блоке выше есть закомментированный <img>.
+     Раскомментируйте его и укажите путь к вашему файлу.
+
+     Пример (убрать // из строки):
+     <img src="images/interior-hero.jpg" alt="Интерьер">
+
+     Файлы фото положите рядом с этим html в папку images/
+     ─────────────────────────────────────────────────── */
+
+      /* ═══════════════════════════════════════════════════
+     МЕНЮ: добавьте путь к фото блюда в поле img
+     Пример: img: 'images/bliny.jpg'
+  ═══════════════════════════════════════════════════ */
+      const menuItems = [
+        { name: "Блины", price: "350 ₽", img: "images/orig (3).jpg" },
+        { name: "Блины с мясом", price: "550 ₽", img: "images/orig (6).jpg" },
+        {
+          name: "Сырники с изюмом",
+          price: "450 ₽",
+          img: "images/orig (8).jpg",
+        },
+        {
+          name: "Вареники с вишней",
+          price: "600 ₽",
+          img: "images/orig (2).jpg",
+        },
+        {
+          name: "Вареники с индейкой",
+          price: "550 ₽",
+          img: "images/orig (4).jpg",
+        },
+        {
+          name: "Вареники с творогом",
+          price: "550 ₽",
+          img: "images/orig (11).jpg",
+        },
+        { name: "Кацу с говядиной", price: "990 ₽", img: "images/orig.jpg" },
+        {
+          name: "Цезарь с курицей",
+          price: "500 ₽",
+          img: "images/orig (9).jpg",
+        },
+        {
+          name: "Оливье с колбасой",
+          price: "450 ₽",
+          img: "images/orig (5).jpg",
+        },
+        {
+          name: "Сельдь под шубой",
+          price: "450 ₽",
+          img: "images/orig (10).jpg",
+        },
+        { name: "Каша рисовая", price: "350 ₽", img: "images/orig (1).jpg" },
+        {
+          name: "Помидоры со сванской солью",
+          price: "500 ₽",
+          img: "images/orig (7).jpg",
+        },
+      ];
+
+      const grid = document.getElementById("menu-grid");
+      menuItems.forEach((item) => {
+        const el = document.createElement("div");
+        el.className = "menu-item";
+        el.innerHTML = `
+      <div class="mi-left">
+        <div class="mi-name">${item.name}</div>
+        <div class="mi-price">${item.price}</div>
+      </div>
+      <span class="mi-arrow" aria-hidden="true">→</span>`;
+        el.addEventListener("click", () => openModal(item));
+        grid.appendChild(el);
+      });
+
+      const overlay = document.getElementById("overlay");
+      const modalName = document.getElementById("modal-name");
+      const modalPrice = document.getElementById("modal-price");
+      const imgWrap = document.getElementById("modal-img-wrap");
+      const closeBtn = document.getElementById("modal-close");
+
+      function openModal(item) {
+        modalName.textContent = item.name;
+        modalPrice.textContent = item.price;
+        imgWrap.innerHTML = "";
+        if (item.img) {
+          const img = document.createElement("img");
+          img.src = item.img;
+          img.alt = item.name;
+          img.style.cssText =
+            "width:100%;height:290px;object-fit:cover;display:block;";
+          imgWrap.appendChild(img);
+        } else {
+          imgWrap.innerHTML = `
+        <div class="modal-placeholder">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#b0956e" stroke-width="1.2"
+               stroke-linecap="round" stroke-linejoin="round" width="36" height="36" aria-hidden="true">
+            <rect x="3" y="3" width="18" height="18" rx="2"/>
+            <circle cx="8.5" cy="8.5" r="1.5"/>
+            <polyline points="21 15 16 10 5 21"/>
+          </svg>
+          <span class="modal-placeholder-text">Ваше фото</span>
+        </div>`;
+        }
+        overlay.classList.add("active");
+        document.body.style.overflow = "hidden";
+      }
+
+      function closeModal() {
+        overlay.classList.remove("active");
+        document.body.style.overflow = "";
+      }
+
+      closeBtn.addEventListener("click", closeModal);
+      overlay.addEventListener("click", (e) => {
+        if (e.target === overlay) closeModal();
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") closeModal();
+      });
+
+      /* Бегущая строка */
+      const quotes = [
+        "«Нереально вкусный декаф и лимонады»",
+        "«Как дома у бабушки»",
+        "«Лучший кофе, который доводилось пробовать»",
+        "«Уютная, действительно тёплая, домашняя атмосфера»",
+        "«Раф был потрясающий»",
+        "«Дети обожают котлетки с пюре»",
+      ];
+      let qi = 0;
+      const tickerEl = document.getElementById("ticker");
+      tickerEl.classList.add("visible");
+      setInterval(() => {
+        tickerEl.classList.remove("visible");
+        setTimeout(() => {
+          qi = (qi + 1) % quotes.length;
+          tickerEl.textContent = quotes[qi];
+          tickerEl.classList.add("visible");
+        }, 700);
+      }, 4000);
+
+      /* Бургер */
+      const burger = document.getElementById("burger");
+      const navLinks = document.getElementById("nav-links");
+      burger.addEventListener("click", () => navLinks.classList.toggle("open"));
+      navLinks.querySelectorAll("a").forEach((a) => {
+        a.addEventListener("click", () => navLinks.classList.remove("open"));
+      });
+      const themeToggle = document.getElementById("themeToggle");
+      const root = document.body;
+      const savedTheme = localStorage.getItem("dom-theme");
+      if (savedTheme === "dark") {
+        root.classList.add("dark");
+      } else {
+        root.classList.remove("dark");
+      }
+    </script>
+  </body>
+</html>
